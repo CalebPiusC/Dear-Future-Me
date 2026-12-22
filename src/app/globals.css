@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand palette (preserved) */
+  --ivory: #fbf8f3;
+  --cream: #f3eee5;
+  --paper: #fffdf9;
+  --sage-soft: #e7efe8;
+  --sage-border: #cddccf;
+  --sage: #4a6b54;
+  --sage-deep: #3a5643;
+  --blush-soft: #f6e9e6;
+  --blush-border: #e4ccc7;
+  --blush-ink: #7a4540;
+  --charcoal: #24231f;
+  --ink-muted: #58554d;
+  --ink-subtle: #6e6a60;
+  --line: #e5ddd0;
+  --line-strong: #d4c9b7;
+
+  /* Apple-inspired semantic UI tokens */
+  --surface-canvas: var(--ivory);
+  --surface-grouped: var(--paper);
+  --surface-control: rgba(36, 35, 31, 0.048);
+  --surface-control-hover: rgba(36, 35, 31, 0.075);
+  --hairline: rgba(36, 35, 31, 0.09);
+  --hairline-strong: rgba(36, 35, 31, 0.16);
+  --destructive: #b43c35;
+  --destructive-hover: #9a312b;
+  --destructive-soft: rgba(180, 60, 53, 0.09);
+  --overlay: rgba(28, 27, 23, 0.34);
+
+  /* Radii & rhythm */
+  --radius-control: 12px;
+  --radius-control-lg: 14px;
+  --radius-group: 18px;
+  --radius-sheet: 24px;
+
+  /* Shadows */
+  --shadow-group: 0 1px 2px rgba(36, 35, 31, 0.035), 0 8px 24px -18px rgba(36, 35, 31, 0.12);
+  --shadow-sheet: 0 -8px 40px -12px rgba(28, 27, 23, 0.22), 0 20px 60px -20px rgba(28, 27, 23, 0.24);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-border: var(--sage-border);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-blush-soft: var(--blush-soft);
+  --color-blush-border: var(--blush-border);
+  --color-blush-ink: var(--blush-ink);
+  --color-charcoal: var(--charcoal);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-soft: var(--destructive-soft);
+
+  --color-background: var(--ivory);
+  --color-foreground: var(--charcoal);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 12% 6%, rgba(231, 239, 232, 0.5), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 90% 16%, rgba(246, 233, 230, 0.46), transparent 58%);
+  color: var(--charcoal);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* iOS-inspired grouped surface (minimal outer border, soft lift) */
+.grouped-surface {
+  background-color: var(--surface-grouped);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-group);
+}
+
+/* Stationery paper card for hero letter preview */
+.paper-card {
+  background-color: var(--paper);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 1px 2px rgba(36, 35, 31, 0.04),
+    0 14px 36px -18px rgba(36, 35, 31, 0.12);
+}
+
+/* Delicate ruled note background used for editorial previews */
+.stationery-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(212, 201, 183, 0.34) 31px,
+    rgba(212, 201, 183, 0.34) 32px
+  );
+}
+
+/* Safe-area spacing helpers for notched iOS devices */
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Comfortable keyboard focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* Apple-like native pressed feedback (respects reduced motion) */
+.pressable {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Subtle CSS-first entrance & sheet transitions */
+@keyframes gentle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal {
+  animation: gentle-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 70ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 140ms;
+}
+
+.animate-backdrop {
+  animation: backdrop-in 200ms ease-out both;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .animate-sheet-up {
+    animation: dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .pressable:active:not(:disabled) {
+    transform: none;
+    transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  }
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .animate-backdrop,
+  .animate-sheet-up {
+    animation: none;
+  }
+}
