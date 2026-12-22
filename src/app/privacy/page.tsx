@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/shared/ButtonLink";
+import {
+  AlertTriangle,
+  Archive,
+  EyeOff,
+  Info,
+  KeyRound,
+  Lock,
+} from "lucide-react";
+import { ButtonLink } from "@/components/ui/Button";
+import { GroupedRow, GroupedSection } from "@/components/ui/GroupedList";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,93 +17,76 @@ export const metadata: Metadata = {
     "How Dear Future Me approaches privacy, encryption plans, data retention, and the current M1 development status.",
 };
 
-const PRIVACY_SECTIONS = [
-  {
-    title: "Current development status",
-    body: [
-      "Dear Future Me is currently in its application foundation stage (M1). You cannot create, seal, store, or open letters yet.",
-      "Because the cryptography and backend API have not been built yet, we do not claim that end-to-end encryption is active today. Browser-side AES-256-GCM encryption will be implemented and independently tested in milestone M2.",
-    ],
-  },
-  {
-    title: "No tracking, no analytics, no accounts",
-    body: [
-      "This application includes no analytics, no advertising scripts, no session replay, and no unnecessary third-party tracking scripts.",
-      "There are no user accounts, no email addresses, and no email notifications in v1.0.",
-    ],
-  },
-  {
-    title: "Planned encryption & private links",
-    body: [
-      "When sealing is implemented, your browser will generate a secret and derive independent lookup, encryption, and deletion credentials using HKDF-SHA-256. Letters will be encrypted in your browser with AES-256-GCM before anything is sent to the server.",
-      "Only hashes of the lookup and deletion credentials will be stored on the server, alongside the ciphertext and opening metadata. The server will never receive your secret or encryption key, and ciphertext will never be returned before the opening instant.",
-    ],
-  },
-  {
-    title: "No recovery if your link is lost",
-    body: [
-      SITE_CONFIG.lostLinkWarning,
-      "Because there are no accounts and the server never holds your encryption key, there is no password reset, no support lookup, and no recovery process.",
-    ],
-  },
-  {
-    title: "Retention, deletion & backups (frozen v1.0 rules)",
-    body: [
-      "Once launched, live letters will expire 12 months after their opening date. Encrypted database backups will be retained for no more than 30 days.",
-      "Using a letter's separate deletion credential will remove the live record immediately. As with any hosting platform, basic infrastructure request logs and Turnstile bot protection on letter creation will be documented in full before public launch (M8).",
-    ],
-  },
-];
-
 export default function PrivacyPage() {
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sage">
-        Privacy
-      </p>
-      <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.14] tracking-[-0.022em] text-charcoal sm:text-[2.75rem]">
-        Clear notes on how your letters are handled.
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-        Privacy guarantees should be honest, specific, and never overstated. Here
-        is what is true today and what the frozen v1.0 architecture will enforce
-        once implemented.
-      </p>
+    <section className="safe-px mx-auto w-full max-w-2xl py-10 sm:px-8 sm:py-16">
+      <div className="space-y-7">
+        <div>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-sage">
+            Privacy
+          </p>
+          <h1 className="mt-2.5 font-serif text-[2.05rem] font-normal leading-[1.14] tracking-[-0.022em] text-charcoal sm:text-[2.6rem]">
+            Clear notes on how your letters are handled.
+          </h1>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">
+            Privacy guarantees should be honest, specific, and never overstated.
+            Here is what is true today and what the frozen v1.0 architecture will
+            enforce once implemented.
+          </p>
+        </div>
 
-      <aside className="mt-8 rounded-2xl border border-blush-border bg-blush-soft/80 p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blush-ink">
-          Important reminder
-        </p>
-        <p className="mt-1.5 font-serif text-lg leading-relaxed text-charcoal">
-          {SITE_CONFIG.lostLinkWarning}
-        </p>
-      </aside>
+        <GroupedSection>
+          <GroupedRow
+            tone="accent"
+            icon={<AlertTriangle className="h-4.5 w-4.5" strokeWidth={1.85} />}
+            title="Important reminder"
+            description={
+              <span className="font-serif text-[1.06rem] leading-relaxed text-charcoal">
+                {SITE_CONFIG.lostLinkWarning}
+              </span>
+            }
+          />
+        </GroupedSection>
 
-      <div className="mt-10 space-y-6">
-        {PRIVACY_SECTIONS.map((section) => (
-          <article
-            key={section.title}
-            className="paper-card rounded-[24px] p-7 sm:p-8"
-          >
-            <h2 className="font-serif text-2xl font-normal tracking-[-0.015em] text-charcoal">
-              {section.title}
-            </h2>
-            <div className="mt-3.5 space-y-3 text-[15px] leading-relaxed text-ink-muted">
-              {section.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+        <GroupedSection title="Current status (M1)">
+          <GroupedRow
+            icon={<Info className="h-4 w-4" strokeWidth={1.8} />}
+            title="Application foundation only"
+            description="You cannot create, seal, store, or open letters yet. Because the cryptography and backend API have not been built yet, we do not claim that end-to-end encryption is active today."
+          />
+          <GroupedRow
+            icon={<EyeOff className="h-4 w-4" strokeWidth={1.8} />}
+            title="No tracking, analytics, or accounts"
+            description="There are no analytics scripts, advertising pixels, session replay tools, user accounts, email addresses, or email notifications."
+          />
+        </GroupedSection>
 
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <ButtonLink href={SITE_CONFIG.routes.home} variant="secondary" size="md">
-          Back to homepage
-        </ButtonLink>
-        <ButtonLink href={SITE_CONFIG.routes.newLetter} variant="subtle" size="md">
-          Go to writing room
-        </ButtonLink>
+        <GroupedSection title="Planned architecture (v1.0)">
+          <GroupedRow
+            icon={<Lock className="h-4 w-4" strokeWidth={1.8} />}
+            title="Browser-side AES-256-GCM encryption"
+            description="Starting in M2, your browser will generate a secret and derive independent lookup, encryption, and deletion credentials using HKDF-SHA-256 before anything leaves your device."
+          />
+          <GroupedRow
+            icon={<KeyRound className="h-4 w-4" strokeWidth={1.8} />}
+            title="No recovery if your link is lost"
+            description="The server will store only hashes of lookup and deletion credentials alongside ciphertext and opening metadata. It will never receive your secret or encryption key, and there is no password reset or support lookup."
+          />
+          <GroupedRow
+            icon={<Archive className="h-4 w-4" strokeWidth={1.8} />}
+            title="Retention, deletion & backups"
+            description="Once launched, live letters will expire 12 months after their opening date. Encrypted backups will be retained for no more than 30 days. Deletion removes the live record immediately. Infrastructure logs and Turnstile usage will be documented in full before launch (M8)."
+          />
+        </GroupedSection>
+
+        <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center">
+          <ButtonLink href={SITE_CONFIG.routes.home} variant="secondary" size="md">
+            Back to homepage
+          </ButtonLink>
+          <ButtonLink href={SITE_CONFIG.routes.newLetter} variant="tertiary" size="md">
+            Preview writing room
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );

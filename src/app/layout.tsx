@@ -41,6 +41,8 @@ export const viewport: Viewport = {
   themeColor: "#fbf8f3",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({
@@ -56,7 +58,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-ivory font-sans text-charcoal selection:bg-sage-soft selection:text-charcoal">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[12px] focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ivory"
         >
           Skip to content
         </a>

@@ -1,33 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-
-type ButtonVariant = "primary" | "secondary" | "subtle";
-type ButtonSize = "md" | "lg" | "sm";
+import { buttonClasses, type ButtonSize, type ButtonVariant } from "@/components/ui/Button";
 
 interface ButtonLinkProps {
   href: string;
   children: ReactNode;
-  variant?: ButtonVariant;
+  variant?: ButtonVariant | "subtle";
   size?: ButtonSize;
   className?: string;
 }
 
-const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-sage text-ivory shadow-[0_6px_18px_-8px_rgba(74,107,84,0.55)] hover:bg-sage-deep active:translate-y-px",
-  secondary:
-    "border border-line-strong bg-paper text-charcoal hover:border-sage-border hover:bg-sage-soft/50 active:translate-y-px",
-  subtle:
-    "text-ink-muted hover:text-charcoal hover:bg-cream",
-};
-
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-[15px]",
-};
-
+/**
+ * Compatibility wrapper forwarding shared ButtonLink usage to the refined
+ * Apple-inspired button system in `@/components/ui/Button`.
+ */
 export function ButtonLink({
   href,
   children,
@@ -35,15 +21,11 @@ export function ButtonLink({
   size = "md",
   className,
 }: ButtonLinkProps) {
+  const mappedVariant: ButtonVariant = variant === "subtle" ? "tertiary" : variant;
   return (
     <Link
       href={href}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[0.005em] transition-colors duration-200",
-        variantClasses[variant],
-        sizeClasses[size],
-        className
-      )}
+      className={buttonClasses({ variant: mappedVariant, size, className })}
     >
       {children}
     </Link>
