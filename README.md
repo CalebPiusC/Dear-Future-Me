@@ -6,9 +6,13 @@ A private digital time capsule for writing letters to your future self, sealing 
 
 ## Current Status
 
-**M1 — Application Foundation**
+**M2 — Cryptography & Date Engine (in progress)**
 
-This repository currently contains the Next.js App Router foundation, design system, homepage, route shells (`/`, `/new`, `/l`, `/privacy`), baseline security headers, and project documentation. Letter creation, browser-side AES-256-GCM encryption, backend storage, and private-link decryption will be implemented in subsequent milestones (M2–M5).
+This repository contains:
+- **M1 — Application Foundation:** Next.js App Router foundation, design system, homepage, route shells (`/`, `/new`, `/l`, `/privacy`), baseline security headers, and project documentation.
+- **M2 — Cryptography & Date Engine:** Web Crypto secret generation, base64url encoding/decoding, HKDF-SHA-256 key derivation, independent credential derivation (lookup, encryption, deletion), AES-256-GCM encryption/decryption, payload encoding/validation, timezone-aware date engine with DST handling, six-month calculations, server-time offset and countdown calculations, and comprehensive unit tests.
+
+Letter creation, backend storage, and private-link decryption will be implemented in subsequent milestones (M3–M5).
 
 ## Getting Started
 
@@ -25,6 +29,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run dev      # Start local development server
 npm run build    # Create production build
 npm run lint     # Run ESLint
+npm run test     # Run Vitest unit tests
 npx tsc --noEmit # Run TypeScript type checks
 ```
 
